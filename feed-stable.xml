@@ -4,8 +4,22 @@
     <title>Carbone Changelog — Stable</title>
     <link>https://carbone.io/changelog.html</link>
     <description>Stable Carbone releases only</description>
-    <lastBuildDate>Thu, 03 Dec 2026 11:00:23 +0000</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 17:44:45 +0000</lastBuildDate>
     <ttl>1440</ttl>
+    <item>
+      <title>v5.19.1</title>
+      <link>https://carbone.io/changelog.html#v5-19-1</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">carbone-v5.19.1</guid>
+      <description>• Fix: since v5.19.0, Carbone ICE ( I ) failed with The generated DOCX document is invalid and cannot be converted to PDF format on DOCX containing characters missing from the document fonts, such as box drawing characters ( â , â ), Thai or some mathematical signs. A font metrics file was missing from the Carbone binary. LibreOffice ( L ) was not affected.</description>
+    </item>
+    <item>
+      <title>v5.19.0</title>
+      <link>https://carbone.io/changelog.html#v5-19-0</link>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">carbone-v5.19.0</guid>
+      <description>• â ï¸ Change: :formatN and :formatC use a non-breaking space (U+00A0) as thousands separator instead of a space, to never break a number across two lines. The width and the rendering are unchanged. The space between the amount and the currency is unchanged ( 1 234,50 â¬ ).&lt;br/&gt;• â ï¸ The permissions of a PDF protected with RestrictPermissions follow LibreOffice options when Carbone encrypts the PDF itself: converters Chrome ( C ), OnlyOffice ( O ) and Carbone ICE ( I ), or LibreOffice when a watermark, an appended file or a signature is added. Copying the text and accessibility tools are allowed unless EnableCopyingOfContent or EnableTextAccessForAccessibilityTools is false . They used to be refused when these options were not set. Changes: 3 sets the annotation permission only, which also lets PDF readers fill the forms. It used to set the separate form filling permission too. Changes: 4 no longer sets the permission to assemble the document (insert, rotate or delete pages).&lt;br/&gt;• Studio: open a template and its sample data with a link: ?template=&lt;template URL&gt;&amp;data=&lt;JSON URL&gt; (full and light modes). Example: https://studio.carbone.io/?template=https://example.com/invoice.docx&amp;data=https://example.com/invoice.json . The remote server must allow CORS.&lt;br/&gt;• Richer :html : new HTML elements, inline CSS and more template formats Activate it with {o.preReleaseFeatureIn=5019000} in the template (or the preReleaseFeatureIn option). It applies to every :html change below, except some fixes that apply to all versions. Without it, HTML is rendered exactly as before. Clear style priority: 1. the template: the HTML takes the look of the paragraph where you place the tag (font, size, colour, paragraph style, spacing, indentation), headings use the template's Heading styles and links its Hyperlink style; 2. the inline CSS of the HTML overrides it; 3. otherwise Word's or LibreOffice's own look, then the browser defaults. Inline CSS: fonts ( font , font-family , font-size… (read more: https://carbone.io/changelog.html#v5-19-0)</description>
+    </item>
     <item>
       <title>v5.18.0</title>
       <link>https://carbone.io/changelog.html#v5-18-0</link>
@@ -203,20 +217,6 @@
       <description>• [EE] Make the :autoOrient formatter more robust when DOCX files are edited with Microsoft Word Online.&lt;br/&gt;• [EE] The :html formatter now renders the &lt;sup&gt; , &lt;sub&gt; , &lt;mark&gt; , &lt;code&gt; , &lt;kbd&gt; , &lt;samp&gt; , and &lt;pre&gt; elements in ODT/DOCX/PDF documents. This is a pre-release feature: it requires {o.preReleaseFeatureIn=5011000} in the template, otherwise the content of these tags is rendered without formatting. &lt;sup&gt; / &lt;sub&gt; : renders text as superscript / subscript. &lt;mark&gt; : applies a fixed yellow highlight (color not customizable). &lt;code&gt; / &lt;kbd&gt; / &lt;samp&gt; â applies the Courier New font. &lt;pre&gt; : renders preformatted text, preserving newline characters (
 , 
 ), with the Courier New font. An empty paragraph is added after the block to mimic the browser's bottom spacing. Options affecting &lt;pre&gt; : nospace : removes the empty paragraph added after a &lt;pre&gt; block. inline : collapses newline characters to a single space. &lt;pre&gt; keeps its Courier New font but no longer renders newlines. Each element must have a matching opening and closing tag; an unclosed tag (e.g. a &lt;pre&gt; with no &lt;/pre&gt; ) produces invalid HTML.&lt;br/&gt;• [EE] Fixed :html heading rendering ( &lt;h1&gt; â &lt;h6&gt; ) in ODT templates: when a heading is not closed, the empty paragraph reproducing the browser's bottom spacing is now added. It was previously missing.</description>
-    </item>
-    <item>
-      <title>v5.9.2</title>
-      <link>https://carbone.io/changelog.html#v5-9-2</link>
-      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">carbone-v5.9.2</guid>
-      <description>• Improved logs when the job balancer is used, making it easier to distinguish between external requests and internal job distribution.</description>
-    </item>
-    <item>
-      <title>v5.9.1</title>
-      <link>https://carbone.io/changelog.html#v5-9-1</link>
-      <pubDate>Tue, 30 Jun 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">carbone-v5.9.1</guid>
-      <description>• [EE] Added a job balancer (Beta) that spreads document conversion load across the peers of a cluster. When a peer is idle and another peer is overloaded, the idle peer automatically "steals" pending conversion jobs from the busy peer, runs them locally, and sends the result back. This smooths out conversion spikes without any external load balancer. Disabled by default. Enable it with the jobBalancer parameter (env var CARBONE_JOB_BALANCER=true ). It only works when the internal cluster channel is enabled, i.e. when peerPort is set (and peers are reachable through peerEndpoints ). If peerPort is not defined, the job balancer stays inactive even when jobBalancer is true . How it works: each peer periodically broadcasts the size of its conversion queue to the other peers. A peer that has free conversion factories pulls jobs from the most overloaded peer (pull-based model, so newly started peers naturally take their share and slow peers take fewer jobs). Aborted jobs and timeouts are propagated to the remote peer, and a peer stops stealing new jobs as soon as it begins a graceful shutdown. â ï¸ Like the rest of the cluster channel, this internal traffic is not authenticated or encrypted : use it only inside a secure private network.&lt;br/&gt;• [EE] The OpenMetrics /metrics endpoint now exposes a new gauge carbone_reports_inflight{stage="conversion"} reporting the number of document conversion jobs currently waiting in the queue.</description>
     </item>
   </channel>
 </rss>
