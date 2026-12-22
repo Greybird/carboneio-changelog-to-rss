@@ -4,8 +4,22 @@
     <title>Carbone Changelog — v5 Stable</title>
     <link>https://carbone.io/changelog.html</link>
     <description>Stable Carbone v5.x releases only</description>
-    <lastBuildDate>Mon, 21 Dec 2026 18:40:27 +0000</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 16:30:13 +0000</lastBuildDate>
     <ttl>1440</ttl>
+    <item>
+      <title>v5.20.0</title>
+      <link>https://carbone.io/changelog.html#v5-20-0</link>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">carbone-v5.20.0</guid>
+      <description>• [EE] ð¿ New: merge several documents into a single PDF with POST /render/template , by sending an array in template . The documents are merged in the order of the array. PDF files ( data not sent): each item is a PDF file, as a URL, a data-URI or raw base64, merged without conversion. They are downloaded like with :appendFile , with the same limits and egress proxy, and the same file is appended 5 times at most. Example: { "template": ["https://example.com/a.pdf", "JVBERi0xLjQK..."] } Templates ( data sent): each item is a template, as a base64 file, a template ID or a version ID, which can be mixed, but not a URL. Each template is rendered like with :appendTemplate , with the same data and options ( complement , enum , translations , lang , timezone , converter ), then converted to PDF. Example: { "data": { "name": "John" }, "template": ["UEsDBBQABgAI...", "&lt;templateId&gt;", "&lt;versionId&gt;"] } The result is always a PDF: the watermark, password and permissions of convertTo.formatOptions apply to the merged PDF. complement.files holds the list of the merged items (a files key sent in complement is overwritten). The array holds 1 to maxDownloadFileCount items (20 by default), otherwise the new error w134 (400) is returned before rendering, even with a webhook. An array sent to POST /render/:templateId , or holding anything other than non-empty strings, returns the error w133 (400).&lt;br/&gt;• [EE] New: the formatter :appendTemplate also accepts a base64 file (raw or data-URI) instead of a template ID or a version ID. Ex. {d.invoice:appendTemplate(.templateBase64)}&lt;br/&gt;• â¡ï¸ Carbone ICE ( I ): Markdown templates are converted to PDF and DOCX, without LibreOffice. Pass "converter": "I" to POST /render , or write {o.converter=I} in the template. Style template : {o.styleSource=templateOrVersionId} applies the styles of a DOCX template, with its headers, footers and margins. Every block of the Markdown uses a named Word style ( Heading 1 to 6 , Body Text , Quote , List… (read more: https://carbone.io/changelog.html#v5-20-0)</description>
+    </item>
+    <item>
+      <title>v5.19.2</title>
+      <link>https://carbone.io/changelog.html#v5-19-2</link>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">carbone-v5.19.2</guid>
+      <description>• Security: added robust countermeasures so that Carbone is not affected by the CVEs of older LibreOffice and OnlyOffice versions.</description>
+    </item>
     <item>
       <title>v5.19.1</title>
       <link>https://carbone.io/changelog.html#v5-19-1</link>
@@ -205,21 +219,6 @@
       <description>• If data is undefined when calling POST /render , Carbone only converts the file and skips the entire templating process. As a result, tags remain unchanged in the converted document.&lt;br/&gt;• Added support for the custom header carbone-egress-header-authorization to customize the authorization header for egress traffic, such as webhooks, images, and external PDF URLs. For example, if carbone-egress-header-authorization: my-secret is included during report generation, the header authorization: my-secret will be added when Carbone calls a webhook, an external image URL, an external PDF URL, etc.
 If carbone-webhook-header-authorization is used at the same time, it overrides carbone-egress-header-authorization for webhook calls only.
 Only the authorization header can be customized, and its value must not exceed 512 characters.&lt;br/&gt;• Studio: General UX improvements: Rename the "Stop Auto-Upload" button to the less technical "Finish Editing" . Improve filename readability for long filenames by displaying as much of the name as possible while always keeping the end of the filename visible (use an ellipsis in the middle). Clearly indicate that the Studio is listening for file changes with a subtle, low-resource animated icon. Clearly show how long ago the file was updated and when the latest changes were synchronized and taken into account by the Studio. Add a Docs button with an enriched menu. Fix the Profile button on Safari. Improve text search in the JSON editor with Next and Previous buttons, a result counter, and the current search position. If more than 200 occurrences are found, the UI stops counting them to avoid performance issues with very large JSON files.</description>
-    </item>
-    <item>
-      <title>v5.8.0</title>
-      <link>https://carbone.io/changelog.html#v5-8-0</link>
-      <pubDate>Wed, 10 Jun 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">carbone-v5.8.0</guid>
-      <description>• [Studio] Fix the drop-down list bug and the recent list issue in Safari.&lt;br/&gt;• [On-Premise only] In Markdown templates, the special tag {o.styleSource = templateOrVersionId} allows applying the style from another DOCX or ODT template. The style template can include Carbone tags. Styles such as headings, tables, headers, and footers are applied only when converting Markdown to DOCX, ODT, or PDF.&lt;br/&gt;• [EE] PDFs generated with Chrome and OnlyOffice converters now support full encryption and security options, matching LibreOffice. All PDF security features are supported: EncryptFile (boolean): Enable PDF encryption (requires password). DocumentOpenPassword (string): Password required to open the PDF. RestrictPermissions (boolean): Restrict actions like printing, copying, and editing (requires PermissionPassword ). PermissionPassword (string): Password to set/change permissions. Changes (integer): Control what edits are allowed (0: none, 1: pages, 2: forms, 3: comments/forms, 4: all except extraction). EnableCopyingOfContent (boolean): Allow content copying. EnableTextAccessForAccessibilityTools (boolean): Allow access for accessibility tools. Printing (integer): Allow printing (0: none, 1: low-res, 2: high-res).&lt;br/&gt;• Increased the allowed memory allocation to 8 GB to support large XLSX reports.</description>
-    </item>
-    <item>
-      <title>v5.7.0</title>
-      <link>https://carbone.io/changelog.html#v5-7-0</link>
-      <pubDate>Fri, 05 Jun 2026 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">carbone-v5.7.0</guid>
-      <description>• [Studio] Small UI fixes and update BeerCSS to v4.0.21 (Material Design M3) Template list: remove empty items from category/tag filters The selected item in the list is now visible only after pressing a keyboard arrow key to avoid confusion with mouse hover Replace HTML main tags with div elements to keep a single global main element and avoid bugs with the new BeerCSS Harmonize margins and button styles Use the new split buttons Improve table responsiveness&lt;br/&gt;• Accept equality filters that do not strictly match types in array search expressions ( lookup ), added in v5.2.0.
-For example: table[rank=3] matches both rank = 3 and rank = '3' . This change aligns the behavior with the historical behavior of array filters.</description>
     </item>
   </channel>
 </rss>
