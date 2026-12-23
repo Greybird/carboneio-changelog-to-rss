@@ -4,8 +4,15 @@
     <title>Carbone Changelog — v4</title>
     <link>https://carbone.io/changelog.html</link>
     <description>Carbone v4.x releases</description>
-    <lastBuildDate>Tue, 22 Dec 2026 16:30:13 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:19:59 +0000</lastBuildDate>
     <ttl>1440</ttl>
+    <item>
+      <title>v4.27.3</title>
+      <link>https://carbone.io/changelog.html#v4-27-3</link>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">carbone-v4.27.3</guid>
+      <description>• Adds additional protections against some attacks&lt;br/&gt;• Critical security fix: a crafted template could lead to remote code execution on the server. Only deployments that let untrusted users create or upload templates are concerned. All previous versions are affected (except v3). Upgrading is strongly recommended. Contact us if you want more details.</description>
+    </item>
     <item>
       <title>v4.27.2</title>
       <link>https://carbone.io/changelog.html#v4-27-2</link>
@@ -238,13 +245,6 @@ If a translation key is not found, Carbone prints the original text from the dat
 For example, if carbone-webhook-header-authorization: my-secret is included during report generation, the header authorization: my-secret will be added when Carbone calls the webhook.&lt;br/&gt;• [EE] New formatter {d.pdf_or_xml_url:attachFile(filename)} to add one or multiple attachments to the generated PDF (e.g., Factur-X).
 This formatter accepts a single URL, can be positioned anywhere within a template, and does not produce any text output by itself. Carbone will return an error and will not generate the report in the following scenarios: If the provided URL returns an error (with 2 retries for Carbone Cloud). If the downloaded document is not a PDF or XML. If more than 20 files are to be downloaded (On-Premise parameter: maxDownloadFileCount ). If the total size of all downloaded files exceeds 10 MB (On-Premise parameter: maxDownloadFileSizeTotal ). If the same document is included more than 5 times. Carbone will ignore the formatter and proceed to generate the report in the following cases: If the provided URL is null, undefined, or an empty string. If the final report is not in PDF format.&lt;br/&gt;• [EE] Fix: The :color formatter did not apply the style correctly in HTML.&lt;br/&gt;• ODS template supports :drop(sheet) and :keep(sheet) to show or hide a sheet&lt;br/&gt;• XLSX template supports :drop(row) and :keep(row)&lt;br/&gt;• Accept whitespace in attribute names using single quotes: {d.'new param'.'second level yes'[1].'sub obj'} if {o.preReleaseFeatureIn=4022011} is added in the template.
 Known limitation: not accepted inside formatters, array filters and aliases.&lt;br/&gt;• Fix: Conditional blocks (show, hide) and smart conditional blocks (drop, keep) were… (read more: https://carbone.io/changelog.html#v4-23-0)</description>
-    </item>
-    <item>
-      <title>v4.22.14</title>
-      <link>https://carbone.io/changelog.html#v4-22-14</link>
-      <pubDate>Fri, 23 Aug 2024 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">carbone-v4.22.14</guid>
-      <description>• Fix asynchronous rendering: allow multiple reports to be generated at the same millisecond</description>
     </item>
   </channel>
 </rss>

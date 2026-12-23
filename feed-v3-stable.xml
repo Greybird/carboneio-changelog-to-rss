@@ -4,8 +4,15 @@
     <title>Carbone Changelog — v3 Stable</title>
     <link>https://carbone.io/changelog.html</link>
     <description>Stable Carbone v3.x releases only</description>
-    <lastBuildDate>Tue, 22 Dec 2026 16:30:13 +0000</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 16:19:59 +0000</lastBuildDate>
     <ttl>1440</ttl>
+    <item>
+      <title>v3.9.2 [EE]</title>
+      <link>https://carbone.io/changelog.html#v3-9-2-ee</link>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 +0000</pubDate>
+      <guid isPermaLink="false">carbone-v3.9.2 [EE]</guid>
+      <description>• Security: additional protections against some attacks&lt;br/&gt;• Security: update some dependencies</description>
+    </item>
     <item>
       <title>v3.9.1 [EE]</title>
       <link>https://carbone.io/changelog.html#v3-9-1-ee</link>
@@ -216,13 +223,6 @@ If the first argument contains an error, the bad token is kept in quarantine are
       <description>• Remove compatibility with NodeJS 10.x. V8 uses timsort since NodeJS 11. So we can remove timsort dependency. NodeJS 12+ required.&lt;br/&gt;• Bump DayJS to 1.10.7 and debug to 4.3.2&lt;br/&gt;• Improve thread management of LibreOffice on Linux: The system, which auto-restarts LibreOffice when it crashes or if there is a conversion timeout, could hang indefinitely on Linux.
 On the Enterprise Edition, the global watchdog system was able to fix this bad behavior but it was slow.
 Now, the LibreOffice is correctly killed. No zombie processes remaining. Avoid launching the parent process "oosplash" of LibreOffice Improve auto-restart mechanism Add debug logs All tests passed on Linux ð&lt;br/&gt;• [EE] Bump all dependencies&lt;br/&gt;• [EE] Fix random image display in LibreOffice documents. Sometimes, LibreOffice hides one image when two or more images share the same name. Now, Carbone generates a unique name for each image with the format "carbone-image-&lt;counter&gt;".&lt;br/&gt;• [EE] Experimental: Deferred rendering with a webhook, it is dedicated to render huge reports: Render a document as usual with the request POST /render/:templateID with the JSON dataset into the body request AND you have to insert the header carbone-webhook-url as a callback URL. It is an endpoint of your server listening when a document is rendered. Carbone will generate your document and it will notify your webhook with a renderID Retrieve the generated document with a GET /render/:renderID and voilÃ !&lt;br/&gt;• [EE] Experimental: add the possibility to duplicate rows using an attribute of an object Data : [ { "id" : "A" , "qty" : 2 } , { "id" : "B" , "qty" : 3 } , { "id" : "C" , "qty" : 0 } , { "id" : "D" , "qty" : 1 } ] Template : {d[i].id} - {d[i+1*qty].id} Result : A - A - B - B - B - D&lt;br/&gt;• [EE] â¡ï¸ Carbone supports 107 barcodes in DOCX/ODT/XLSX/ODS templates: Barcodes are inserted as a dynamic image to support more types In your template, barcodes tags must be inserted inside the title or description field of a… (read more: https://carbone.io/changelog.html#v3-4-0)</description>
-    </item>
-    <item>
-      <title>v3.3.2</title>
-      <link>https://carbone.io/changelog.html#v3-3-2</link>
-      <pubDate>Mon, 11 Oct 2021 00:00:00 +0000</pubDate>
-      <guid isPermaLink="false">carbone-v3.3.2</guid>
-      <description>• [EE] Dynamic Image fix: image types verification support uppercase and lower case formats</description>
     </item>
   </channel>
 </rss>
